@@ -382,8 +382,6 @@ function initSiteRevealMotion() {
     '.spk-topic-item',
     '.book-card',
     '.contact-wrapper',
-    '.curious-company-brand',
-    '.curious-company-values article',
     '.lab-startup-copy',
     '.lab-research-console',
     '.lab-signal-band .container > div',
