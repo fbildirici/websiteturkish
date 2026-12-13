@@ -80,6 +80,10 @@
           <section id="kariyer" class="about-section">
             <h2 class="section-heading" data-i18n-en="Career Journey">Kariyer Yolculuğu</h2>
             
+            <figure class="career-photo">
+              <img src="assets/images/events/noms.jpeg" alt="Roma’daki NOMS 2026 sunumundan" loading="lazy">
+              <figcaption>IEEE/IFIP NOMS · Roma, Mayıs 2026</figcaption>
+            </figure>
             <div class="timeline">
               <div class="timeline-item">
                 <div class="timeline-date">2024 - ∞</div>
@@ -192,9 +196,9 @@
 
       newsroomList.innerHTML = newsroomArticles.map(article => `
         <a href="${article.link}" class="newsroom-item">
-          <div class="newsroom-image">
+          ${article.image ? `<div class="newsroom-image">
             <img src="${article.image}" alt="${article.title}" loading="lazy" decoding="async">
-          </div>
+          </div>` : ''}
           <div class="newsroom-content">
             <h3>${isEn ? (article.titleEn || article.title) : article.title}</h3>
             <span class="newsroom-date">${isEn ? (article.newsroomDateEn || article.newsroomDate) : article.newsroomDate}</span>

@@ -232,14 +232,14 @@
       const visibleArticles = articles.slice(0, visibleArticleCount);
 
       grid.innerHTML = visibleArticles.map(article => `
-        <article class="yazi-card" data-category="${article.category}">
-          <a href="${article.link}" class="yazi-card-image">
+        <article class="update-entry" data-category="${article.category}">
+          ${article.image ? `<a href="${article.link}" class="yazi-card-image">
             <span class="yazi-badge ${article.badgeClass}">${isEn ? (article.badgeEn || article.badge) : article.badge}</span>
             <img src="${article.image}" alt="${isEn ? (article.titleEn || article.title) : article.title}" loading="lazy" decoding="async">
-          </a>
+          </a>` : ''}
           <div class="yazi-card-body">
             <span class="yazi-date">${isEn ? (article.dateEn || article.date) : article.date} · ${isEn ? (article.readTimeEn || article.readTime) : article.readTime}</span>
-            <h3 class="yazi-title">${isEn ? (article.titleEn || article.title) : article.title}</h3>
+            <h3 class="yazi-title"><a href="${article.link}">${isEn ? (article.titleEn || article.title) : article.title}</a></h3>
             <p class="yazi-excerpt">${isEn ? (article.excerptEn || article.excerpt) : article.excerpt}</p>
           </div>
         </article>
