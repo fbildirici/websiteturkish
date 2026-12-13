@@ -133,23 +133,27 @@
     </div>
     <div class="logo-slider">
       <div class="logo-slider-track">
-        <img src="assets/images/odtu.png" alt="ODTÜ" class="partner-logo partner-logo-odtu" loading="lazy" decoding="async">
-        <img src="assets/images/aselsan.png" alt="ASELSAN" class="partner-logo partner-logo-aselsan" loading="lazy" decoding="async">
-        <img src="assets/images/responsibleai.png" alt="Responsible AI Institute" class="partner-logo" loading="lazy" decoding="async">
-        <img src="assets/images/deeplearnin.png" alt="DeepLearning.AI" class="partner-logo partner-logo-deep" loading="lazy" decoding="async">
-        <img src="assets/images/ankarauni.png" alt="Ankara Üniversitesi" class="partner-logo partner-logo-ankara" loading="lazy" decoding="async">
-        <img src="assets/images/hamdiulukaya.png" alt="Hamdi Ulukaya Girişimi" class="partner-logo partner-logo-hamdi" loading="lazy" decoding="async">
-        <img src="assets/images/fillogo.png" alt="FIL" class="partner-logo partner-logo-fil" loading="lazy" decoding="async">
-        <img src="assets/images/anlam.png" alt="ANLAM Lab" class="partner-logo partner-logo-anlam" loading="lazy" decoding="async">
-        <!-- Tekrar - sonsuz döngü için -->
-        <img src="assets/images/odtu.png" alt="ODTÜ" class="partner-logo partner-logo-odtu" loading="lazy" decoding="async">
-        <img src="assets/images/aselsan.png" alt="ASELSAN" class="partner-logo partner-logo-aselsan" loading="lazy" decoding="async">
-        <img src="assets/images/responsibleai.png" alt="Responsible AI Institute" class="partner-logo" loading="lazy" decoding="async">
-        <img src="assets/images/deeplearnin.png" alt="DeepLearning.AI" class="partner-logo partner-logo-deep" loading="lazy" decoding="async">
-        <img src="assets/images/ankarauni.png" alt="Ankara Üniversitesi" class="partner-logo partner-logo-ankara" loading="lazy" decoding="async">
-        <img src="assets/images/hamdiulukaya.png" alt="Hamdi Ulukaya Girişimi" class="partner-logo partner-logo-hamdi" loading="lazy" decoding="async">
-        <img src="assets/images/fillogo.png" alt="FIL" class="partner-logo partner-logo-fil" loading="lazy" decoding="async">
-        <img src="assets/images/anlam.png" alt="ANLAM Lab" class="partner-logo partner-logo-anlam" loading="lazy" decoding="async">
+        <div class="logo-group">
+          <img src="assets/images/odtu.png" alt="ODTÜ" class="partner-logo partner-logo-odtu" decoding="async">
+          <img src="assets/images/aselsan.png" alt="ASELSAN" class="partner-logo partner-logo-aselsan" decoding="async">
+          <img src="assets/images/responsibleai.png" alt="Responsible AI Institute" class="partner-logo" decoding="async">
+          <img src="assets/images/deeplearnin.png" alt="DeepLearning.AI" class="partner-logo partner-logo-deep" decoding="async">
+          <img src="assets/images/ankarauni.png" alt="Ankara Üniversitesi" class="partner-logo partner-logo-ankara" decoding="async">
+          <img src="assets/images/hamdiulukaya.png" alt="Hamdi Ulukaya Girişimi" class="partner-logo partner-logo-hamdi" decoding="async">
+          <img src="assets/images/fillogo.png" alt="FIL" class="partner-logo partner-logo-fil" decoding="async">
+          <img src="assets/images/anlam.png" alt="ANLAM Lab" class="partner-logo partner-logo-anlam" decoding="async">
+        </div>
+        <!-- Kesintisiz döngü için aynı grubun kopyası -->
+        <div class="logo-group" aria-hidden="true">
+          <img src="assets/images/odtu.png" alt="" class="partner-logo partner-logo-odtu" decoding="async">
+          <img src="assets/images/aselsan.png" alt="" class="partner-logo partner-logo-aselsan" decoding="async">
+          <img src="assets/images/responsibleai.png" alt="" class="partner-logo" decoding="async">
+          <img src="assets/images/deeplearnin.png" alt="" class="partner-logo partner-logo-deep" decoding="async">
+          <img src="assets/images/ankarauni.png" alt="" class="partner-logo partner-logo-ankara" decoding="async">
+          <img src="assets/images/hamdiulukaya.png" alt="" class="partner-logo partner-logo-hamdi" decoding="async">
+          <img src="assets/images/fillogo.png" alt="" class="partner-logo partner-logo-fil" decoding="async">
+          <img src="assets/images/anlam.png" alt="" class="partner-logo partner-logo-anlam" decoding="async">
+        </div>
       </div>
     </div>
   </section>
@@ -164,41 +168,47 @@
         </div>
         <a class="btn-primary" href="iletisim.html" data-i18n-en="Discuss a talk or training session">Konuşma veya eğitim için yaz</a>
       </div>
-      <div class="practice-grid">
-        <article class="practice-card">
-          <div class="practice-media">
-            <img src="assets/images/gsb.jpeg" alt="GSB Kış Kampı’nda eğitim veren Fatih Bildirici" style="object-position: 40% 30%" loading="lazy" decoding="async">
+      <div class="practice-panels">
+        <article class="practice-panel is-active">
+          <img src="assets/images/gsb.jpeg" alt="GSB Kış Kampı’nda eğitim veren Fatih Bildirici" style="object-position: 35% 30%" loading="lazy" decoding="async">
+          <div class="practice-content">
             <span class="practice-tag" data-i18n-en="Training">Eğitim</span>
-          </div>
-          <div class="practice-body">
             <h3 data-i18n-en="Understand what the model decides">Modelin kararını okuyabilin</h3>
-            <p data-i18n-en="Hands-on explainable AI workshops for teams, built around examples.">Ekipler için örnekler üzerinden ilerleyen, uygulamalı açıklanabilir yapay zekâ eğitimleri.</p>
-            <p class="practice-meta" data-i18n-en="GSB Winter Camp workshop">GSB Kış Kampı eğitimi</p>
-            <a href="hizmetler.html#gsb-workshop" data-i18n-en="View the workshop →">Eğitime göz at →</a>
+            <div class="practice-more">
+              <div>
+                <p data-i18n-en="Hands-on explainable AI workshops for teams, built around examples.">Ekipler için örnekler üzerinden ilerleyen, uygulamalı açıklanabilir yapay zekâ eğitimleri.</p>
+                <span class="practice-meta" data-i18n-en="GSB Winter Camp workshop">GSB Kış Kampı eğitimi</span>
+                <a href="hizmetler.html#gsb-workshop" data-i18n-en="View the workshop →">Eğitime göz at →</a>
+              </div>
+            </div>
           </div>
         </article>
-        <article class="practice-card">
-          <div class="practice-media">
-            <img src="assets/images/events/latentshift-ai.jpeg" alt="LatentShift sahnesinde konuşan Fatih Bildirici" style="object-position: 50% 24%" loading="lazy" decoding="async">
+        <article class="practice-panel">
+          <img src="assets/images/events/latentshift-ai.jpeg" alt="LatentShift sahnesinde konuşan Fatih Bildirici" style="object-position: 50% 30%" loading="lazy" decoding="async">
+          <div class="practice-content">
             <span class="practice-tag" data-i18n-en="Talks">Konuşma</span>
-          </div>
-          <div class="practice-body">
             <h3 data-i18n-en="Make complex ideas clear on stage">Karmaşık konu, anlaşılır anlatım</h3>
-            <p data-i18n-en="Keynotes, panels and workshops on when we can trust AI systems.">Yapay zekâ sistemlerine ne zaman güvenebileceğimizi anlatan keynote, panel ve workshoplar.</p>
-            <p class="practice-meta" data-i18n-en="LatentShift · Istanbul 2026">LatentShift · İstanbul 2026</p>
-            <a href="https://www.youtube.com/watch?v=t7acvp-T4_I" data-i18n-en="Watch the talk ↗">Konuşmayı izle ↗</a>
+            <div class="practice-more">
+              <div>
+                <p data-i18n-en="Keynotes, panels and workshops on when we can trust AI systems.">Yapay zekâ sistemlerine ne zaman güvenebileceğimizi anlatan keynote, panel ve workshoplar.</p>
+                <span class="practice-meta" data-i18n-en="LatentShift · Istanbul 2026">LatentShift · İstanbul 2026</span>
+                <a href="https://www.youtube.com/watch?v=t7acvp-T4_I" data-i18n-en="Watch the talk ↗">Konuşmayı izle ↗</a>
+              </div>
+            </div>
           </div>
         </article>
-        <article class="practice-card">
-          <div class="practice-media">
-            <img src="assets/images/events/noms.jpeg" alt="Konferansta açıklanabilir yapay zekâ sunumu yapan Fatih Bildirici" style="object-position: 50% 52%" loading="lazy" decoding="async">
+        <article class="practice-panel">
+          <img src="assets/images/events/noms.jpeg" alt="Konferansta açıklanabilir yapay zekâ sunumu yapan Fatih Bildirici" style="object-position: 45% 70%" loading="lazy" decoding="async">
+          <div class="practice-content">
             <span class="practice-tag" data-i18n-en="Research &amp; consulting">Araştırma ve danışmanlık</span>
-          </div>
-          <div class="practice-body">
             <h3 data-i18n-en="Design systems you can audit">Denetlenebilir sistemler tasarlayın</h3>
-            <p data-i18n-en="Research-grounded support for AI strategy and technical roadmaps.">Yapay zekâ stratejisi ve teknik yol haritası için araştırmaya dayanan destek.</p>
-            <p class="practice-meta" data-i18n-en="Review covering 208 studies">208 çalışmayı kapsayan derleme</p>
-            <a href="akademik.html#xrl-2026" data-i18n-en="Read the research →">Araştırmayı oku →</a>
+            <div class="practice-more">
+              <div>
+                <p data-i18n-en="Research-grounded support for AI strategy and technical roadmaps.">Yapay zekâ stratejisi ve teknik yol haritası için araştırmaya dayanan destek.</p>
+                <span class="practice-meta" data-i18n-en="Review covering 208 studies">208 çalışmayı kapsayan derleme</span>
+                <a href="akademik.html#xrl-2026" data-i18n-en="Read the research →">Araştırmayı oku →</a>
+              </div>
+            </div>
           </div>
         </article>
       </div>

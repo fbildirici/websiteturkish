@@ -736,3 +736,11 @@ document.addEventListener('DOMContentLoaded', function() {
     stage.classList.add('is-visible');
   }
 });
+
+// Homepage: the hovered or focused service panel expands
+document.querySelectorAll('.practice-panel').forEach((panel, _, panels) => {
+  const activate = () => panels.forEach(p => p.classList.toggle('is-active', p === panel));
+  panel.addEventListener('pointerenter', activate);
+  panel.addEventListener('focusin', activate);
+  panel.addEventListener('click', activate);
+});
