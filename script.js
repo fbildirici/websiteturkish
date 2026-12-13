@@ -738,11 +738,3 @@ document.addEventListener('DOMContentLoaded', function() {
     stage.classList.add('is-visible');
   }
 });
-
-// Compact navigation after the first screen starts scrolling.
-const siteHeader = document.querySelector('.header');
-if (siteHeader) {
-  const syncHeader = () => siteHeader.classList.toggle('compact', window.scrollY > 48);
-  syncHeader();
-  window.addEventListener('scroll', syncHeader, { passive: true });
-}
