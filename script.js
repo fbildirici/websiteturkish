@@ -756,6 +756,8 @@ document.querySelectorAll('.practice-panel').forEach((panel, _, panels) => {
   const time = card.querySelector('.latest-ep-time');
   const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
+  const paint = () => seek.style.setProperty('--p', `${seek.value / 10}%`);
+
   button.addEventListener('click', () => (audio.paused ? audio.play() : audio.pause()));
   ['play', 'pause', 'ended'].forEach(type => audio.addEventListener(type, () => {
     card.classList.toggle('is-playing', !audio.paused);
@@ -764,8 +766,10 @@ document.querySelectorAll('.practice-panel').forEach((panel, _, panels) => {
   audio.addEventListener('timeupdate', () => {
     time.textContent = clock(audio.currentTime);
     if (audio.duration) seek.value = (audio.currentTime / audio.duration) * 1000;
+    paint();
   });
   seek.addEventListener('input', () => {
+    paint();
     if (audio.duration) audio.currentTime = (seek.value / 1000) * audio.duration;
   });
 
