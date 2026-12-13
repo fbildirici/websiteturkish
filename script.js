@@ -744,3 +744,59 @@ document.querySelectorAll('.practice-panel').forEach((panel, _, panels) => {
   panel.addEventListener('focusin', activate);
   panel.addEventListener('click', activate);
 });
+
+// Homepage: latest podcast episode, read from the show's RSS feed.
+// The markup already holds an episode, which stays if the feed cannot be read.
+(function initLatestEpisode() {
+  const card = document.getElementById('latestEpisode');
+  if (!card) return;
+  const audio = card.querySelector('audio');
+  const button = card.querySelector('.latest-ep-play');
+  const seek = card.querySelector('.latest-ep-seek');
+  const time = card.querySelector('.latest-ep-time');
+  const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+  button.addEventListener('click', () => (audio.paused ? audio.play() : audio.pause()));
+  ['play', 'pause', 'ended'].forEach(type => audio.addEventListener(type, () => {
+    card.classList.toggle('is-playing', !audio.paused);
+    button.setAttribute('aria-label', audio.paused ? 'Son bölümü oynat' : 'Bölümü duraklat');
+  }));
+  audio.addEventListener('timeupdate', () => {
+    time.textContent = clock(audio.currentTime);
+    if (audio.duration) seek.value = (audio.currentTime / audio.duration) * 1000;
+  });
+  seek.addEventListener('input', () => {
+    if (audio.duration) audio.currentTime = (seek.value / 1000) * audio.duration;
+  });
+
+  const load = async () => {
+    const response = await fetch('https://anchor.fm/s/101fc0074/podcast/rss');
+    if (!response.ok) return;
+    const xml = new DOMParser().parseFromString(await response.text(), 'text/xml');
+    const published = item => Date.parse(item.querySelector('pubDate')?.textContent) || 0;
+    const latest = [...xml.querySelectorAll('item')].sort((a, b) => published(b) - published(a))[0];
+    if (!latest) return;
+
+    const itunes = 'http://www.itunes.com/dtds/podcast-1.0.dtd';
+    const text = tag => latest.querySelector(tag)?.textContent.trim() || '';
+    const https = url => (url && url.startsWith('https://') ? url : '');
+    const set = (name, value) => { if (value) card.querySelector(`[data-ep-${name}]`).textContent = value; };
+
+    set('title', text('title').replace(/\s+:/g, ':'));
+    const summary = new DOMParser().parseFromString(text('description'), 'text/html').body.textContent.trim()
+      .replace(/^Otostopçunun Yapay Zeka Rehberi.{0,8}bu\s+hafta,?\s*/i, ''); // same opening in every episode
+    set('desc', summary.charAt(0).toLocaleUpperCase('tr-TR') + summary.slice(1));
+    if (published(latest)) set('date', new Date(published(latest)).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }));
+    const length = latest.getElementsByTagNameNS(itunes, 'duration')[0]?.textContent || '';
+    const seconds = length.split(':').reduce((total, part) => total * 60 + Number(part), 0);
+    if (seconds) set('duration', `${Math.round(seconds / 60)} dk`);
+
+    const cover = https(latest.getElementsByTagNameNS(itunes, 'image')[0]?.getAttribute('href'));
+    if (cover) card.querySelectorAll('[data-ep-cover]').forEach(img => { img.src = cover; });
+    const link = https(text('link'));
+    if (link) card.querySelector('[data-ep-link]').href = link;
+    const source = https(latest.querySelector('enclosure')?.getAttribute('url'));
+    if (source && audio.paused && !audio.currentTime) audio.src = source;
+  };
+  load().catch(() => {});
+})();
